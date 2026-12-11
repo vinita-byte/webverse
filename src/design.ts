@@ -10,6 +10,14 @@ export interface Design {
   bodyFont: string
   baseSize: number // px for body text
   scale: number // heading ratio
+  components: Component[]
+}
+
+export interface Component {
+  id: string
+  react: string // a React component, default export
+  html: string
+  css: string
 }
 
 // Self-hosted fonts only. Each key matches a font family name we ship.
@@ -41,6 +49,7 @@ export function starterDesign(mood: Mood = 'dark', feel: Feel = 'quiet'): Design
     bodyFont: 'Inter',
     baseSize: 16,
     scale: 1.333,
+    components: [],
   }
 }
 

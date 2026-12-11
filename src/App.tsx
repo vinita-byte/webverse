@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { type Design, loadDesign, saveDesign } from './design'
 import { ColorPlace, MoodPlace, TypePlace } from './places'
+import { ComponentsPlace } from './ComponentsPlace'
 import { Preview } from './Preview'
 import { CookieNotice, getConsent } from './Cookie'
 
@@ -11,7 +12,7 @@ const PLACES = [
   { name: 'Mood', live: true, intro: 'Name the project, then decide how bright the page feels. Everything after this builds on it.' },
   { name: 'Color', live: true, intro: 'Three colors do most of the work. Keep the accent rare. Changing mood or feel resets these.' },
   { name: 'Type', live: true, intro: 'A heading face for titles and a body face for reading. Sizes are set once, here.' },
-  { name: 'Components', live: false, intro: '' },
+  { name: 'Components', live: true, intro: 'Paste one React component at a time. Add HTML or CSS if you need them. Order sets how they stack.' },
   { name: 'Devices', live: false, intro: '' },
   { name: 'Reveal', live: false, intro: '' },
 ]
@@ -34,7 +35,8 @@ export default function App() {
 
   const update = (next: Partial<Design>) => setDesign((d) => ({ ...d, ...next }))
   const place = PLACES[step]
-  const last = PLACES.findIndex((p) => !p.live) - 1
+  const firstLocked = PLACES.findIndex((p) => !p.live)
+  const last = firstLocked === -1 ? PLACES.length - 1 : firstLocked - 1
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -52,6 +54,7 @@ export default function App() {
               {step === 0 && <MoodPlace design={design} update={update} />}
               {step === 1 && <ColorPlace design={design} update={update} />}
               {step === 2 && <TypePlace design={design} update={update} />}
+              {step === 3 && <ComponentsPlace design={design} update={update} />}
             </div>
           </div>
           <div className="flex items-center gap-6">

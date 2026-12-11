@@ -1,8 +1,53 @@
 import type { CSSProperties } from 'react'
+import { SandpackPreview, SandpackProvider, useSandpack } from '@codesandbox/sandpack-react'
 import type { Design } from './design'
+
+// Builds the files the preview runs: one theme stylesheet, then each component in order.
+function sandboxFiles(design: Design): Record<string, string> {
+  const { colors, headingFont, bodyFont, baseSize } = design
+  const theme = `:root { --background: ${colors.background}; --text: ${colors.text}; --accent: ${colors.accent}; }
+body { margin: 0; padding: 24px; background: var(--background); color: var(--text); font: ${baseSize}px "${bodyFont}", system-ui, sans-serif; }
+h1, h2, h3 { font-family: "${headingFont}", Georgia, serif; }`
+  const css = [theme, ...design.components.map((c) => c.css)].join('\n')
+  const imports = design.components.map((_, i) => `import C${i} from './c${i}'`).join('\n')
+  const body = design.components
+    .map((c, i) => `<div dangerouslySetInnerHTML={{ __html: ${JSON.stringify(c.html)} }} /><C${i} />`)
+    .join('\n')
+  const files: Record<string, string> = {
+    '/styles.css': css,
+    '/App.tsx': `import './styles.css'\n${imports}\nexport default function App() {\n  return (<>${body}</>)\n}\n`,
+  }
+  design.components.forEach((c, i) => (files[`/c${i}.tsx`] = c.react))
+  return files
+}
+
+// Shows a calm line when the pasted code breaks. The last working preview stays on screen.
+function ErrorNote() {
+  const { sandpack } = useSandpack()
+  const error = sandpack.error
+  if (!error) return null
+  const line = error.message.split('\n')[0]
+  return (
+    <p role="alert" className="absolute bottom-4 left-4 right-4 border border-[var(--line)] bg-[var(--ink)] p-4 text-sm text-[var(--text)]">
+      One component will not run yet. Check its React code. <span className="text-[var(--ink-soft)]">{line}</span>
+    </p>
+  )
+}
+
+function LivePreview({ design }: { design: Design }) {
+  return (
+    <div className="relative h-full min-h-[60vh] w-full">
+      <SandpackProvider template="react" files={sandboxFiles(design)} options={{ externalResources: [] }}>
+        <SandpackPreview showOpenInCodeSandbox={false} showRefreshButton={false} showNavigator={false} style={{ height: '100%' }} />
+        <ErrorNote />
+      </SandpackProvider>
+    </div>
+  )
+}
 
 // The hero of the screen. Everything here is driven by the design, so each choice shows up at once.
 export function Preview({ design }: { design: Design }) {
+  if (design.components.length > 0) return <LivePreview design={design} />
   const style = {
     background: design.colors.background,
     color: design.colors.text,
