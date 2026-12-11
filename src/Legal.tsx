@@ -72,7 +72,7 @@ export function Privacy() {
         <H>Third parties</H>
         <ul className="mt-3 list-disc space-y-3 pl-5">
           <li>Vercel hosts this site. As any web host does, it receives requests for pages and files, which include your IP address.</li>
-          <li>The live preview loads React and three.js from esm.sh, and Tailwind styles from cdn.tailwindcss.com. Both services receive requests for those files, which include your IP address. They do not receive what you type. Pasted code runs in a sandboxed frame in your browser.</li>
+          <li>The live preview loads React, three.js and any other package your pasted code imports from esm.sh, and Tailwind styles from cdn.tailwindcss.com. Both services receive requests for those files, which include your IP address. They do not receive what you type. Pasted code runs in a sandboxed frame in your browser.</li>
           <li>The preview loads the fonts in your design from Google Fonts. That includes the starting fonts. Google receives your IP address and the font names.</li>
         </ul>
       </section>

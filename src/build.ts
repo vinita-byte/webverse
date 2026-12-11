@@ -60,8 +60,18 @@ const IMPORTS = {
 }
 
 // Throws the compiler's message when the pasted component cannot be read.
+// Any package a component imports is fetched from esm.sh, pinned to the same React and three.js the frame uses.
+const PINS = 'react@19.3.1,react-dom@19.3.1,three@0.170.0'
+const fromEsm = (code: string) =>
+  code.replace(/(\bfrom\s*|\bimport\s*\(\s*|\bimport\s+)(['"])([^'"]+)\2/g, (m, pre: string, q: string, spec: string) => {
+    const shared = Object.keys(IMPORTS).some((k) => spec === k || (k.endsWith('/') && spec.startsWith(k)))
+    if (shared || /^[./]|^https?:/.test(spec)) return m
+    return `${pre}${q}https://esm.sh/${spec}?deps=${PINS}${q}`
+  })
+
 export function reactFrame(d: Design, uploads: Upload[]): string {
-  const { code } = transform(d.react, { transforms: ['typescript', 'jsx'], jsxRuntime: 'automatic' })
+  const { code: transformed } = transform(d.react, { transforms: ['typescript', 'jsx'], jsxRuntime: 'automatic' })
+  const code = fromEsm(transformed)
   const css = buildStyles(d, uploads, (u) => u.url).split('\n').filter((l) => !l.startsWith('@import')).join('\n')
   const fonts = googleFamilies(d, uploads).map((f) => `<link rel="stylesheet" href="${googleCss(f)}">`).join('\n')
   // Escaping < keeps the component text from closing the script tag early.
