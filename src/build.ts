@@ -72,7 +72,8 @@ export function reactFrame(d: Design, uploads: Upload[]): string {
 <meta charset="UTF-8" />
 <script src="https://cdn.tailwindcss.com"></script>
 ${fonts}
-<style>${css}</style>
+<style>html,body,#root{height:100%;margin:0}
+${css}</style>
 <script type="importmap">${JSON.stringify({ imports: IMPORTS })}</script>
 </head>
 <body>
