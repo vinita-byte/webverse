@@ -31,7 +31,7 @@ export function Terms() {
       </section>
       <section>
         <H>Acceptable use</H>
-        <p className="mt-3">Do not use Webverse to build or spread content that is illegal, or to try to break, overload or probe the service. Only paste code you have the right to use.</p>
+        <p className="mt-3">Do not use Webverse to build or spread content that is illegal, or to try to break, overload or probe the service. Only paste code and upload fonts you have the right to use.</p>
       </section>
       <section>
         <H>Your designs</H>
@@ -62,7 +62,7 @@ export function Privacy() {
     <Page title="Privacy">
       <section>
         <H>What we store</H>
-        <p className="mt-3">Your projects are saved only in your own browser. We do not keep a copy on a server. There are no accounts, so we do not ask for your name or email. Your cookie choice is saved in your browser as one value.</p>
+        <p className="mt-3">Your design is saved only in your own browser. We do not keep a copy on a server. Fonts you upload stay in your browser until you reload. There are no accounts, so we do not ask for your name or email. Your cookie choice is saved in your browser as one value.</p>
       </section>
       <section>
         <H>Pasted code</H>
@@ -72,17 +72,17 @@ export function Privacy() {
         <H>Third parties</H>
         <ul className="mt-3 list-disc space-y-3 pl-5">
           <li>Vercel hosts this site. As any web host does, it receives requests for pages and files, which include your IP address.</li>
-          <li>The preview uses the CodeSandbox sandbox service to load React and any packages your components import. That service receives requests for those files, which include your IP address. It does not receive what you type.</li>
+          <li>The live preview uses the CodeSandbox sandbox service to load React and any packages your code imports. That service receives requests for those files, which include your IP address. It does not receive what you type.</li>
+          <li>The preview loads the fonts in your design from Google Fonts. That includes the starting fonts. Google receives your IP address and the font names.</li>
         </ul>
-        <p className="mt-3">Webverse does not load Google Fonts. The fonts we offer are hosted with the app.</p>
       </section>
       <section>
         <H>Cookies and storage</H>
-        <p className="mt-3">We do not set cookies. Webverse uses browser storage for your projects and your cookie choice. Nothing else is stored, and no analytics run.</p>
+        <p className="mt-3">We do not set cookies. Webverse uses browser storage for your design and your cookie choice. Nothing else is stored, and no analytics run.</p>
       </section>
       <section>
         <H>Your control</H>
-        <p className="mt-3">Clear Webverse's data in your browser to remove your projects. Download a project first if you want to keep it.</p>
+        <p className="mt-3">Clear Webverse's data in your browser to remove your design. Download the project first if you want to keep it.</p>
       </section>
       <section>
         <H>Contact</H>

@@ -1,53 +1,44 @@
-@import '@fontsource/cormorant-garamond/400.css';
-@import '@fontsource/cormorant-garamond/500.css';
 @import '@fontsource/inter/400.css';
 @import '@fontsource/inter/500.css';
-@import '@fontsource/fraunces/400.css';
-@import '@fontsource/ibm-plex-sans/400.css';
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --ink: #0d181c;
-  --ink-soft: #8a9a9e;
-  --text: #ece8df;
-  --line: rgba(236, 232, 223, 0.14);
-  --accent: #c9a24a;
+/* Dark is the default. Orange and yellow carry the mood. The code boxes stay black in both modes. */
+:root,
+[data-mode='dark'] {
+  --ink: #1c1206;
+  --panel: #2a1a07;
+  --ink-soft: #c9a36a;
+  --text: #fff4d6;
+  --line: rgba(255, 210, 63, 0.2);
+  --accent: #ff7a1a;
+  --hi: #ffd23f;
   color-scheme: dark;
 }
 
-:root[data-theme='light'] {
-  --ink: #f4f0e8;
-  --ink-soft: #6d6a62;
-  --text: #1d2326;
-  --line: rgba(29, 35, 38, 0.14);
+[data-mode='light'] {
+  --ink: #fff6dc;
+  --panel: #ffeebb;
+  --ink-soft: #8a5a1f;
+  --text: #2a1a00;
+  --line: rgba(42, 26, 0, 0.16);
+  --accent: #e4600b;
+  --hi: #ffd23f;
   color-scheme: light;
 }
 
 html,
 body {
+  margin: 0;
   background: var(--ink);
   color: var(--text);
   font-family: 'Inter', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Slow, soft easing. Reduce-motion turns every transition off. */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition: none !important;
-    animation: none !important;
-  }
-}
-
-/* The Motion toggle turns every transition off, the same as reduce-motion. */
-[data-motion='off'] *,
-[data-motion='off'] *::before,
-[data-motion='off'] *::after {
-  transition: none !important;
-  animation: none !important;
+[data-mode] ::selection {
+  background: var(--hi);
+  color: #000;
 }

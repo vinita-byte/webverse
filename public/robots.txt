@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Allow: /how-it-works
 
 Sitemap: https://webverse.vercel.app/sitemap.xml
