@@ -44,6 +44,15 @@ function ColorRow({ name, value, onChange }: { name: string; value: string; onCh
   )
 }
 
+const FILES = { html: 'index.html', css: 'styles.css', react: 'Custom.tsx' } as const
+
+const download = (name: string, text: string) => {
+  const url = URL.createObjectURL(new Blob([text], { type: 'text/plain' }))
+  const a = Object.assign(document.createElement('a'), { href: url, download: name })
+  a.click()
+  URL.revokeObjectURL(url)
+}
+
 export function Editor({
   design,
   update,
@@ -143,16 +152,23 @@ export function Editor({
 
       <Section title="Code">
         {(['html', 'css', 'react'] as const).map((k) => (
-          <label key={k} className="block space-y-1">
-            <span className="text-sm">{k === 'react' ? 'React component (export default)' : k.toUpperCase()}</span>
+          <div key={k} className="space-y-1">
+            <div className="flex items-center justify-between text-sm">
+              <span className="font-mono text-xs">{FILES[k]}</span>
+              <span className="flex gap-3 text-xs">
+                <button type="button" onClick={() => navigator.clipboard.writeText(drafts[k])}>Copy</button>
+                <button type="button" onClick={() => download(FILES[k], drafts[k])}>Download</button>
+              </span>
+            </div>
             <textarea
               rows={6}
               spellCheck={false}
+              aria-label={FILES[k]}
               className={`${field} font-mono text-xs`}
               value={drafts[k]}
               onChange={(e) => setDrafts({ ...drafts, [k]: e.target.value })}
             />
-          </label>
+          </div>
         ))}
         <button
           type="button"
