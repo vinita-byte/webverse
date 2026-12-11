@@ -51,7 +51,7 @@ export function buildApp(d: Design): string {
 // Only the React component needs a compiler, so only it runs in the sandbox preview.
 export function reactFiles(d: Design, uploads: Upload[]): Record<string, string> {
   return {
-    '/styles.css': buildStyles(d, uploads, (u) => u.url),
+    '/styles.css': buildStyles(d, uploads, (u) => u.url).split('\n').filter((l) => !l.startsWith('@import')).join('\n'),
     '/App.tsx': `import './styles.css'\nimport Custom from './Custom'\n\nexport default function App() {\n  return <Custom />\n}\n`,
     '/Custom.tsx': d.react,
   }

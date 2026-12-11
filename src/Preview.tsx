@@ -84,7 +84,7 @@ export function Preview({
           <LivePage design={design} uploads={uploads} />
           {design.react.trim() !== '' && (
             <div className="relative h-[420px] border-t border-black">
-              <SandpackProvider template="react" files={reactFiles(design, uploads)} options={{ externalResources: [] }}>
+              <SandpackProvider template="react" files={reactFiles(design, uploads)} options={{ externalResources: googleFamilies(design, uploads).map(googleCss) }}>
                 <SandpackPreview showOpenInCodeSandbox={false} showRefreshButton={false} showNavigator={false} style={{ height: '100%' }} />
                 <ErrorNote />
               </SandpackProvider>
