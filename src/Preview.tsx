@@ -85,7 +85,7 @@ export function Preview({
           {design.react.trim() !== '' && (
             <div className="relative h-[420px] border-t border-black">
               <SandpackProvider template="react" files={reactFiles(design, uploads)} options={{ externalResources: googleFamilies(design, uploads).map(googleCss) }}>
-                <SandpackPreview showOpenInCodeSandbox={false} showRefreshButton={false} showNavigator={false} style={{ height: '100%' }} />
+                <SandpackPreview showOpenInCodeSandbox={false} showRefreshButton={false} showNavigator={false} style={{ height: 420 }} />
                 <ErrorNote />
               </SandpackProvider>
             </div>
