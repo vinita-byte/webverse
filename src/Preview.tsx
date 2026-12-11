@@ -46,8 +46,19 @@ function LivePreview({ design }: { design: Design }) {
 }
 
 // The hero of the screen. Everything here is driven by the design, so each choice shows up at once.
-export function Preview({ design }: { design: Design }) {
-  if (design.components.length > 0) return <LivePreview design={design} />
+export function Preview({ design, width }: { design: Design; width?: number }) {
+  const body = design.components.length > 0 ? <LivePreview design={design} /> : <Hero design={design} />
+  // With a width, the design sits in a hairline frame at that size, so you can see it at each device.
+  return (
+    <div className="flex h-full items-center justify-center p-10">
+      <div style={{ width: width ? `min(100%, ${width}px)` : '100%' }} className={width ? 'border border-[var(--line)]' : ''}>
+        {body}
+      </div>
+    </div>
+  )
+}
+
+function Hero({ design }: { design: Design }) {
   const style = {
     background: design.colors.background,
     color: design.colors.text,
@@ -59,8 +70,7 @@ export function Preview({ design }: { design: Design }) {
   } as CSSProperties
 
   return (
-    <div className="flex h-full items-center justify-center p-10">
-      <article style={style} className="aspect-[16/10] w-full max-w-4xl overflow-hidden p-16 transition-colors duration-700">
+    <article style={style} className="aspect-[16/10] w-full overflow-hidden p-16 transition-colors duration-700">
         <p style={{ fontFamily: 'var(--body)', fontSize: 'calc(var(--base) * 0.75)', color: 'var(--accent)' }} className="tracking-[0.2em] uppercase">
           {design.name || 'Untitled'}
         </p>
@@ -80,7 +90,6 @@ export function Preview({ design }: { design: Design }) {
         <span style={{ fontFamily: 'var(--body)', borderColor: 'var(--accent)', fontSize: 'var(--base)' }} className="mt-10 inline-block border-b pb-1">
           Start
         </span>
-      </article>
-    </div>
+    </article>
   )
 }

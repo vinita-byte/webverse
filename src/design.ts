@@ -11,6 +11,7 @@ export interface Design {
   baseSize: number // px for body text
   scale: number // heading ratio
   components: Component[]
+  width: number // preview frame width in px
 }
 
 export interface Component {
@@ -50,6 +51,7 @@ export function starterDesign(mood: Mood = 'dark', feel: Feel = 'quiet'): Design
     baseSize: 16,
     scale: 1.333,
     components: [],
+    width: 1280,
   }
 }
 

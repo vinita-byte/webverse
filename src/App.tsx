@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { type Design, loadDesign, saveDesign } from './design'
 import { ColorPlace, MoodPlace, TypePlace } from './places'
 import { ComponentsPlace } from './ComponentsPlace'
+import { DevicesPlace } from './DevicesPlace'
 import { Preview } from './Preview'
 import { CookieNotice, getConsent } from './Cookie'
 
@@ -13,7 +14,7 @@ const PLACES = [
   { name: 'Color', live: true, intro: 'Three colors do most of the work. Keep the accent rare. Changing mood or feel resets these.' },
   { name: 'Type', live: true, intro: 'A heading face for titles and a body face for reading. Sizes are set once, here.' },
   { name: 'Components', live: true, intro: 'Paste one React component at a time. Add HTML or CSS if you need them. Order sets how they stack.' },
-  { name: 'Devices', live: false, intro: '' },
+  { name: 'Devices', live: true, intro: 'See the design at each size. Pick a device or drag to any width in between.' },
   { name: 'Reveal', live: false, intro: '' },
 ]
 
@@ -55,6 +56,7 @@ export default function App() {
               {step === 1 && <ColorPlace design={design} update={update} />}
               {step === 2 && <TypePlace design={design} update={update} />}
               {step === 3 && <ComponentsPlace design={design} update={update} />}
+              {step === 4 && <DevicesPlace design={design} update={update} />}
             </div>
           </div>
           <div className="flex items-center gap-6">
@@ -79,7 +81,7 @@ export default function App() {
         </section>
 
         <div className="relative min-h-[60vh] border-t border-[var(--line)] md:border-l md:border-t-0">
-          <Preview design={design} />
+          <Preview design={design} width={step === 4 ? design.width : undefined} />
           <nav aria-label="Places" className="absolute right-3 top-1/2 flex -translate-y-1/2 flex-col items-end gap-4">
             {PLACES.map((p, i) => (
               <button
