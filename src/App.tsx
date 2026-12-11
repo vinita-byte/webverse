@@ -23,7 +23,7 @@ export default function App() {
   const [design, setDesign] = useState<Design>(loadDesign)
   const [uploads, setUploads] = useState<Upload[]>([])
   const [mode, setMode] = useState<'light' | 'dark'>(() => (localStorage.getItem('webverse.mode') === 'light' ? 'light' : 'dark'))
-  const [device, setDevice] = useState<Device>('desktop')
+  const [device, setDevice] = useState<Device>('laptop')
   const [showCookies, setShowCookies] = useState(getConsent() === null)
 
   useEffect(() => saveDesign(design), [design])
@@ -51,7 +51,7 @@ export default function App() {
           </div>
         </div>
 
-        <div className="border-t border-[var(--line)] lg:border-l lg:border-t-0">
+        <div className="border-t border-[var(--line)] lg:sticky lg:top-0 lg:h-screen lg:border-l lg:border-t-0">
           <Preview design={design} uploads={uploads} device={device} onDevice={setDevice} onDownload={() => downloadProject(design, uploads)} />
         </div>
       </div>
