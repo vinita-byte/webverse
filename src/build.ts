@@ -1,5 +1,6 @@
 import JSZip from 'jszip'
 import { type Design, type TextStyle, type Upload, LABELS } from './design'
+import { transform } from 'sucrase'
 import { googleCss } from './fonts'
 
 const slug = (s: string) => s.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'my-project'
@@ -48,13 +49,51 @@ export function buildApp(d: Design): string {
   ].join('\n')
 }
 
-// Only the React component needs a compiler, so only it runs in the sandbox preview.
-export function reactFiles(d: Design, uploads: Upload[]): Record<string, string> {
-  return {
-    '/styles.css': buildStyles(d, uploads, (u) => u.url).split('\n').filter((l) => !l.startsWith('@import')).join('\n'),
-    '/App.tsx': `import './styles.css'\nimport Custom from './Custom'\n\nexport default function App() {\n  return <Custom />\n}\n`,
-    '/Custom.tsx': d.react,
-  }
+// The React preview: one sandboxed page that loads React and three.js from esm.sh, Tailwind from its CDN.
+// Only these packages resolve in the preview; anything else fails with a plain message.
+const IMPORTS = {
+  react: 'https://esm.sh/react@19',
+  'react/': 'https://esm.sh/react@19/',
+  'react-dom/': 'https://esm.sh/react-dom@19/',
+  three: 'https://esm.sh/three@0.170.0',
+  'three/': 'https://esm.sh/three@0.170.0/',
+}
+
+// Throws the compiler's message when the pasted component cannot be read.
+export function reactFrame(d: Design, uploads: Upload[]): string {
+  const { code } = transform(d.react, { transforms: ['typescript', 'jsx'], jsxRuntime: 'automatic' })
+  const css = buildStyles(d, uploads, (u) => u.url).split('\n').filter((l) => !l.startsWith('@import')).join('\n')
+  const fonts = googleFamilies(d, uploads).map((f) => `<link rel="stylesheet" href="${googleCss(f)}">`).join('\n')
+  // Escaping < keeps the component text from closing the script tag early.
+  const source = JSON.stringify(code).replace(/</g, '\\u003c')
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<script src="https://cdn.tailwindcss.com"></script>
+${fonts}
+<style>${css}</style>
+<script type="importmap">${JSON.stringify({ imports: IMPORTS })}</script>
+</head>
+<body>
+<div id="root"></div>
+<script type="module">
+const send = (message) => parent.postMessage({ webverseError: message }, '*')
+addEventListener('error', (e) => send(e.message))
+addEventListener('unhandledrejection', (e) => send(String(e.reason?.message ?? e.reason)))
+try {
+  const { createRoot } = await import('react-dom/client')
+  const { createElement } = await import('react')
+  const url = URL.createObjectURL(new Blob([${source}], { type: 'text/javascript' }))
+  const { default: Custom } = await import(url)
+  createRoot(document.getElementById('root')).render(createElement(Custom))
+} catch (e) {
+  send(String(e?.message ?? e))
+}
+</script>
+</body>
+</html>
+`
 }
 
 export async function downloadProject(d: Design, uploads: Upload[]) {

@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { SandpackPreview, SandpackProvider, useSandpack } from '@codesandbox/sandpack-react'
 import type { Design, Upload } from './design'
-import { buildStyles, googleFamilies, reactFiles } from './build'
+import { buildStyles, googleFamilies, reactFrame } from './build'
 import { googleCss } from './fonts'
 
 export type Device = 'phone' | 'desktop'
@@ -30,13 +29,12 @@ function LivePage({ design, uploads }: { design: Design; uploads: Upload[] }) {
   return <div ref={host} />
 }
 
-// Shows a calm line when the React code breaks. The last working page stays on screen.
-function ErrorNote() {
-  const { sandpack } = useSandpack()
-  if (!sandpack.error) return null
+// Shows a calm line when the React code breaks. The last working preview stays on screen.
+function ErrorNote({ message }: { message: string }) {
+  if (!message) return null
   return (
     <p role="alert" className="absolute bottom-4 left-4 right-4 bg-black p-3 text-sm text-[#fff4d6]">
-      The React component will not run yet. Check its code. <span className="text-[#ffd23f]">{sandpack.error.message.split('\n')[0]}</span>
+      The React component will not run yet. Check its code. <span className="text-[#ffd23f]">{message.split('\n')[0]}</span>
     </p>
   )
 }
@@ -55,6 +53,24 @@ export function Preview({
   onDownload: () => void
 }) {
   const [menu, setMenu] = useState(false)
+  const [runtimeError, setRuntimeError] = useState('')
+  const lastGood = useRef('')
+  let compileError = ''
+  if (design.react.trim() !== '') {
+    try {
+      lastGood.current = reactFrame(design, uploads)
+    } catch (e) {
+      compileError = e instanceof Error ? e.message : String(e)
+    }
+  }
+  useEffect(() => {
+    const onMessage = (e: MessageEvent) => {
+      if (typeof e.data?.webverseError === 'string') setRuntimeError(e.data.webverseError)
+    }
+    window.addEventListener('message', onMessage)
+    return () => window.removeEventListener('message', onMessage)
+  }, [])
+  useEffect(() => setRuntimeError(''), [lastGood.current])
   return (
     <div className="flex h-full min-h-[70vh] flex-col">
       <div className="flex items-center justify-between border-b border-[var(--line)] px-4 py-2 text-sm">
@@ -84,10 +100,8 @@ export function Preview({
           <LivePage design={design} uploads={uploads} />
           {design.react.trim() !== '' && (
             <div className="relative h-[420px] border-t border-black">
-              <SandpackProvider template="react" files={reactFiles(design, uploads)} options={{ externalResources: googleFamilies(design, uploads).map(googleCss) }}>
-                <SandpackPreview showOpenInCodeSandbox={false} showRefreshButton={false} showNavigator={false} style={{ height: 420 }} />
-                <ErrorNote />
-              </SandpackProvider>
+              <iframe title="React preview" srcDoc={lastGood.current} sandbox="allow-scripts" className="h-full w-full border-0" />
+              <ErrorNote message={compileError || runtimeError} />
             </div>
           )}
         </div>
