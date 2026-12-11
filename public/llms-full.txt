@@ -1,0 +1,26 @@
+# Webverse
+
+> Webverse is a free web app for building a visual design one place at a time, with a live preview of every choice.
+
+Webverse is for visual people who want to see everything before spending AI credits. It is a guided journey. Each step is a place that does one job. The current place sits on the left. The live preview sits on the right and is the main view.
+
+## The six places
+
+1. Mood: name the project, choose light or dark, and pick a starting feel (quiet, warm or sharp).
+2. Color: set three colors by role: background, text and accent.
+3. Type: pick a heading typeface and a body typeface, then set the body size and heading scale.
+4. Components: paste a React component, with optional HTML and CSS, and see it in the preview.
+5. Devices: see the design in laptop, desktop, tablet and phone frames at a chosen width.
+6. Reveal: see the whole design, then download it as a project.
+
+## Facts
+
+- Free. No accounts, no payments.
+- Designs are saved in the user's own browser.
+- Pasted code runs in a sandbox in the browser.
+- The app uses self-hosted fonts for its default choices.
+
+## Pages
+
+- Home: https://webverse.vercel.app/
+- How it works: https://webverse.vercel.app/how-it-works

@@ -1,0 +1,45 @@
+@import '@fontsource/cormorant-garamond/400.css';
+@import '@fontsource/cormorant-garamond/500.css';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/fraunces/400.css';
+@import '@fontsource/ibm-plex-sans/400.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #0d181c;
+  --ink-soft: #8a9a9e;
+  --text: #ece8df;
+  --line: rgba(236, 232, 223, 0.14);
+  --accent: #c9a24a;
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --ink: #f4f0e8;
+  --ink-soft: #6d6a62;
+  --text: #1d2326;
+  --line: rgba(29, 35, 38, 0.14);
+  color-scheme: light;
+}
+
+html,
+body {
+  background: var(--ink);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Slow, soft easing. Reduce-motion turns every transition off. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

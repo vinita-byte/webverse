@@ -1,0 +1,16 @@
+# Webverse
+
+> Webverse is a free web app for building a visual design one place at a time, with a live preview of every choice.
+
+Webverse is for designers, founders and visual people who want to see a design before they spend AI credits on it. The user moves through six places: Mood, Color, Type, Components, Devices and Reveal. Each choice updates a large live preview at once.
+
+Webverse runs in the browser. Projects are saved only in the user's own browser. There are no accounts and no payments.
+
+## Pages
+
+- [Home](https://webverse.vercel.app/): the design journey.
+- [How it works](https://webverse.vercel.app/how-it-works): the six places and how a design comes together.
+
+## Optional
+
+- [Full text](https://webverse.vercel.app/llms-full.txt): the same facts in one longer file.
