@@ -2,6 +2,7 @@ export type Mood = 'light' | 'dark'
 export type Feel = 'quiet' | 'warm' | 'sharp'
 
 export interface Design {
+  id: string
   name: string
   mood: Mood
   feel: Feel
@@ -21,7 +22,7 @@ export interface Component {
   css: string
 }
 
-// Self-hosted fonts only. Each key matches a font family name we ship.
+// Fonts we host ourselves. Each key matches a font family name we ship.
 export const HEADING_FONTS = ['Cormorant Garamond', 'Fraunces'] as const
 export const BODY_FONTS = ['Inter', 'IBM Plex Sans'] as const
 
@@ -42,6 +43,7 @@ const FEEL_PALETTES: Record<Feel, Record<Mood, Design['colors']>> = {
 
 export function starterDesign(mood: Mood = 'dark', feel: Feel = 'quiet'): Design {
   return {
+    id: crypto.randomUUID(),
     name: 'Untitled',
     mood,
     feel,
@@ -67,8 +69,21 @@ export function loadDesign(): Design {
   return starterDesign()
 }
 
+const LIST = 'webverse.projects'
+
+export function loadProjects(): Design[] {
+  try {
+    return JSON.parse(localStorage.getItem(LIST) ?? '[]')
+  } catch {
+    return []
+  }
+}
+
+// Saves the open design and keeps it at the top of the projects list.
 export function saveDesign(design: Design) {
   localStorage.setItem(KEY, JSON.stringify(design))
+  const others = loadProjects().filter((d) => d.id !== design.id)
+  localStorage.setItem(LIST, JSON.stringify([design, ...others]))
 }
 
 export const HEX = /^#[0-9a-fA-F]{6}$/

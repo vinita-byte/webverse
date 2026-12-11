@@ -11,16 +11,18 @@ Webverse is for visual people who want to see everything before spending AI cred
 3. Type: pick a heading typeface and a body typeface, then set the body size and heading scale.
 4. Components: paste a React component, with optional HTML and CSS, and see it in the preview.
 5. Devices: see the design in laptop, desktop, tablet and phone frames at a chosen width.
-6. Reveal: see the whole design, then download it as a project.
+6. Reveal: see the whole design, then download it as a project and a design recipe.
 
 ## Facts
 
 - Free. No accounts, no payments.
-- Designs are saved in the user's own browser.
+- Designs are saved in the user's own browser, and several projects can be kept.
 - Pasted code runs in a sandbox in the browser.
-- The app uses self-hosted fonts for its default choices.
+- The app uses fonts hosted with the app for its default choices.
 
 ## Pages
 
 - Home: https://webverse.vercel.app/
 - How it works: https://webverse.vercel.app/how-it-works
+- Terms: https://webverse.vercel.app/terms
+- Privacy: https://webverse.vercel.app/privacy

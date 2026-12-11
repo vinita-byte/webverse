@@ -3,10 +3,11 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App'
 import { HowItWorks } from './HowItWorks'
+import { Privacy, Terms } from './Legal'
 
-// Two public pages and the journey. Unknown paths fall back to the journey.
+// Public pages first. Any other path is the journey.
 const page = window.location.pathname.replace(/\/$/, '')
 
 createRoot(document.getElementById('root')!).render(
-  <StrictMode>{page === '/how-it-works' ? <HowItWorks /> : <App />}</StrictMode>,
+  <StrictMode>{page === '/how-it-works' ? <HowItWorks /> : page === '/terms' ? <Terms /> : page === '/privacy' ? <Privacy /> : <App />}</StrictMode>,
 )

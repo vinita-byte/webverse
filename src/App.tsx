@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { type Design, loadDesign, saveDesign } from './design'
+import { type Design, loadDesign, loadProjects, saveDesign, starterDesign } from './design'
 import { ColorPlace, MoodPlace, TypePlace } from './places'
 import { ComponentsPlace } from './ComponentsPlace'
 import { DevicesPlace } from './DevicesPlace'
 import { Preview } from './Preview'
 import { CookieNotice, getConsent } from './Cookie'
+import { downloadProject, downloadRecipe } from './export'
 
 export const CONTACT = 'tech.alphachain@gmail.com'
 
@@ -22,9 +23,11 @@ const prefersReduced = () => window.matchMedia('(prefers-reduced-motion: reduce)
 export function Footer({ onCookieSettings, children }: { onCookieSettings: () => void; children?: ReactNode }) {
   return (
     <footer className="flex flex-wrap items-center gap-x-6 gap-y-2 px-6 py-4 text-xs text-[var(--ink-soft)]">
+      <a href="/terms" className="hover:text-[var(--text)]">Terms</a>
+      <a href="/privacy" className="hover:text-[var(--text)]">Privacy</a>
+      <button type="button" onClick={onCookieSettings} className="hover:text-[var(--text)]">Cookie settings</button>
       <a href={`mailto:${CONTACT}`} className="hover:text-[var(--text)]">{CONTACT}</a>
       {children}
-      <button type="button" onClick={onCookieSettings} className="hover:text-[var(--text)]">Cookie settings</button>
     </footer>
   )
 }
@@ -40,6 +43,8 @@ export default function App() {
   const [quiet, setQuiet] = useState(() => localStorage.getItem('webverse.quiet') === 'on')
   const [resolve, setResolve] = useState(0)
   const [showCookies, setShowCookies] = useState(getConsent() === null)
+  const [showProjects, setShowProjects] = useState(false)
+  const projects = loadProjects()
   const ringRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => saveDesign(design), [design])
@@ -50,6 +55,8 @@ export default function App() {
   useEffect(() => { if (step === 5) setResolve((r) => r + 1) }, [step])
 
   const update = (next: Partial<Design>) => setDesign((d) => ({ ...d, ...next }))
+  const open = (d: Design) => { setDesign(d); setStep(0); setShowProjects(false) }
+  const newProject = () => open(starterDesign())
   const place = PLACES[step]
   const firstLocked = PLACES.findIndex((p) => !p.live)
   const last = firstLocked === -1 ? PLACES.length - 1 : firstLocked - 1
@@ -72,6 +79,12 @@ export default function App() {
               {step === 2 && <TypePlace design={design} update={update} />}
               {step === 3 && <ComponentsPlace design={design} update={update} />}
               {step === 4 && <DevicesPlace design={design} update={update} />}
+              {step === 5 && (
+                <div className="flex flex-col items-start gap-4">
+                  <button type="button" onClick={() => downloadProject(design)} className="border border-[var(--accent)] px-6 py-2 text-sm text-[var(--accent)]">Download project</button>
+                  <button type="button" onClick={() => downloadRecipe(design)} className="border-b border-[var(--line)] pb-1 text-sm text-[var(--ink-soft)] hover:text-[var(--text)]">Download design recipe</button>
+                </div>
+              )}
             </div>
           </div>
           <div className="flex items-center gap-6">
@@ -144,7 +157,22 @@ export default function App() {
         <button type="button" aria-pressed={quiet} onClick={() => setQuiet((q) => !q)} className="hover:text-[var(--text)]">
           Quiet mode {quiet ? 'on' : 'off'}
         </button>
+        <button type="button" onClick={() => setShowProjects((v) => !v)} className="hover:text-[var(--text)]">Projects</button>
       </Footer>
+      {showProjects && (
+        <div className="border-t border-[var(--line)] px-6 py-4 text-sm">
+          <ul className="flex flex-wrap gap-x-8 gap-y-2">
+            {projects.map((p) => (
+              <li key={p.id}>
+                <button type="button" onClick={() => open(p)} className={p.id === design.id ? 'text-[var(--accent)]' : 'text-[var(--ink-soft)] hover:text-[var(--text)]'}>
+                  {p.name || 'Untitled'}
+                </button>
+              </li>
+            ))}
+          </ul>
+          <button type="button" onClick={newProject} className="mt-3 text-[var(--ink-soft)] hover:text-[var(--text)]">New project</button>
+        </div>
+      )}
       <CookieNotice open={showCookies} onClose={() => setShowCookies(false)} />
     </div>
   )
