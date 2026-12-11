@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { SandpackPreview, SandpackProvider, useSandpack } from '@codesandbox/sandpack-react'
 import type { Design } from './design'
 
@@ -46,14 +46,47 @@ function LivePreview({ design }: { design: Design }) {
 }
 
 // The hero of the screen. Everything here is driven by the design, so each choice shows up at once.
-export function Preview({ design, width }: { design: Design; width?: number }) {
+// Sparse dots on the ink: the grain field the design resolves out of.
+const GRAIN = `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14'><circle cx='3' cy='4' r='0.7' fill='%23ece8df' fill-opacity='0.35'/><circle cx='10' cy='11' r='0.5' fill='%23ece8df' fill-opacity='0.25'/></svg>")`
+
+interface PreviewProps {
+  design: Design
+  width?: number
+  resolve: number // bumped by the app to replay the grain resolve
+  slow: boolean // the Reveal takes longer
+  quiet: boolean // quiet mode skips the Reveal's slow resolve
+  motion: boolean
+}
+
+// The hero of the screen. Everything here is driven by the design, so each choice shows up at once.
+export function Preview({ design, width, resolve, slow, quiet, motion }: PreviewProps) {
+  const [grain, setGrain] = useState(false)
+  const duration = slow ? (quiet ? 0 : 2400) : 900
+
+  useEffect(() => {
+    if (!motion || duration === 0 || resolve === 0) return
+    setGrain(true)
+    const t = setTimeout(() => setGrain(false), duration)
+    return () => clearTimeout(t)
+  }, [resolve])
+
   const body = design.components.length > 0 ? <LivePreview design={design} /> : <Hero design={design} />
   // With a width, the design sits in a hairline frame at that size, so you can see it at each device.
   return (
-    <div className="flex h-full items-center justify-center p-10">
+    <div className="relative flex h-full items-center justify-center p-10">
       <div style={{ width: width ? `min(100%, ${width}px)` : '100%' }} className={width ? 'border border-[var(--line)]' : ''}>
         {body}
       </div>
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 z-10"
+        style={{
+          backgroundColor: design.colors.background,
+          backgroundImage: GRAIN,
+          opacity: grain ? 1 : 0,
+          transition: `opacity ${duration}ms ease-out`,
+        }}
+      />
     </div>
   )
 }

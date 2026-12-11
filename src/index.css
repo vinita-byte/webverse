@@ -43,3 +43,11 @@ body {
     animation: none !important;
   }
 }
+
+/* The Motion toggle turns every transition off, the same as reduce-motion. */
+[data-motion='off'] *,
+[data-motion='off'] *::before,
+[data-motion='off'] *::after {
+  transition: none !important;
+  animation: none !important;
+}
