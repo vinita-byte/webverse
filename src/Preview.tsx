@@ -99,7 +99,7 @@ export function Preview({
         <div className="flex min-h-[60vh] w-full flex-col overflow-hidden border border-[var(--line)] transition-[max-width] duration-500" style={{ maxWidth: device === 'phone' ? 390 : '100%' }}>
           <LivePage design={design} uploads={uploads} />
           {design.react.trim() !== '' && (
-            <div className="relative h-[420px] border-t border-black">
+            <div className="relative h-[420px] shrink-0 border-t border-black">
               <iframe title="React preview" srcDoc={lastGood.current} sandbox="allow-scripts" className="h-full w-full border-0" />
               <ErrorNote message={compileError || runtimeError} />
             </div>
