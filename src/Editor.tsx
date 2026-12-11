@@ -56,6 +56,8 @@ export function Editor({
   addUpload: (u: Upload) => void
 }) {
   const [target, setTarget] = useState<Target>('heading')
+  // Code boxes keep drafts until Submit, so the preview only changes on purpose.
+  const [drafts, setDrafts] = useState({ html: design.html, css: design.css, react: design.react })
   const st = design.styles[target]
   const setStyle = (patch: Partial<TextStyle>) => update({ styles: { ...design.styles, [target]: { ...st, ...patch } } })
   const setText = (t: Target, value: string) => update({ texts: { ...design.texts, [t]: value } })
@@ -147,11 +149,18 @@ export function Editor({
               rows={6}
               spellCheck={false}
               className={`${field} font-mono text-xs`}
-              value={design[k]}
-              onChange={(e) => update({ [k]: e.target.value })}
+              value={drafts[k]}
+              onChange={(e) => setDrafts({ ...drafts, [k]: e.target.value })}
             />
           </label>
         ))}
+        <button
+          type="button"
+          onClick={() => update(drafts)}
+          className="bg-[#ffd23f] px-4 py-2 text-sm text-black"
+        >
+          Submit code
+        </button>
       </Section>
     </div>
   )
