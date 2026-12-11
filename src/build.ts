@@ -57,6 +57,8 @@ const IMPORTS = {
   'react-dom/': 'https://esm.sh/react-dom@19/',
   three: 'https://esm.sh/three@0.170.0',
   'three/': 'https://esm.sh/three@0.170.0/',
+  // Most copy-paste components import this helper from a project folder that does not exist here.
+  '@/lib/utils': `data:text/javascript,${encodeURIComponent("export const cn = (...c) => c.filter(Boolean).join(' ')")}`,
 }
 
 // Throws the compiler's message when the pasted component cannot be read.
